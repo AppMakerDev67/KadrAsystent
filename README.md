@@ -1,23 +1,19 @@
 # Kadr Asystent (Android)
 
-Aparat, który na żywo podpowiada kadr: gdzie przesunąć aparat, kiedy przybliżyć/oddalić,
-pokazuje siatkę trójpodziału i pozwala wybrać styl kolorów ("Rozświetl", Żywy, Ciepły, Chłodny, Filmowy).
+Aparat z podpowiedziami kadru (przesuń, przybliż, oddal), siatką trójpodziału
+i stylami kolorów. Funkcje: przełączanie kamer, okrągły spust, tryby ZDJĘCIE/WIDEO
+(przesunięcie palcem w lewo/prawo), flash, HDR (programowy), ustawienia
+i edytor kolorów zrobionego zdjęcia (miniatura w lewym dolnym rogu).
 
-## Uruchomienie
-1. Zainstaluj Android Studio (Koala 2024.1 lub nowsze).
-2. File -> Open -> wskaż folder `KadrAsystent`, poczekaj na Gradle Sync.
-3. Podłącz telefon (Opcje programisty + Debugowanie USB) i kliknij Run.
-   Do testów wskazówek lepszy jest prawdziwy telefon niż emulator.
+## Budowanie bez Android Studio
+Wgraj projekt do repozytorium na GitHubie (razem z `.github`), w zakładce Actions
+poczekaj na "Build APK" i pobierz plik z sekcji Artifacts.
 
 ## Pliki
-- `MainActivity.kt` – CameraX, przyciski, zoom, zapis zdjęć
-- `FramingAnalyzer.kt` – wykrywanie obiektu/twarzy (ML Kit) i logika podpowiedzi
-- `OverlayView.kt` – siatka, ramka obiektu, punkt docelowy
-- `ColorStyle.kt` – style kolorów
-
-## Wymagania
-minSdk 29 (Android 10+), zapis do Pictures/KadrAsystent.
-
-## Budowanie bez Android Studio (GitHub Actions)
-Wgraj projekt (razem z folderem `.github`) do repozytorium na GitHubie, wejdź w zakładkę Actions,
-poczekaj na zakończenie "Build APK" i pobierz plik z sekcji Artifacts.
+- MainActivity.kt – aparat (CameraX), zdjęcia, wideo, ustawienia, gesty
+- EditActivity.kt – edytor kolorów zdjęcia (zapisuje kopię)
+- FramingAnalyzer.kt – wykrywanie obiektu/twarzy (ML Kit) i podpowiedzi
+- OverlayView.kt – siatka, ramka obiektu, punkt docelowy
+- ColorStyle.kt – style kolorów
+- Hdr.kt – programowy efekt HDR
+- MediaSaver.kt – zapis zdjęć do galerii

@@ -52,6 +52,10 @@ class FramingAnalyzer(private val onResult: (Framing) -> Unit) : ImageAnalysis.A
             .build()
     )
 
+    /** Przedni aparat ma lustrzany podgląd – odwracamy oś X, żeby wskazówki pasowały do ekranu. */
+    @Volatile
+    var mirrorX: Boolean = false
+
     private var smoothed: RectF? = null
     private var misses = 0
 
@@ -96,10 +100,13 @@ class FramingAnalyzer(private val onResult: (Framing) -> Unit) : ImageAnalysis.A
     private fun publish(box: Rect?, w: Float, h: Float, mode: Mode) {
         if (box != null) {
             misses = 0
+            val l0 = (box.left / w).coerceIn(0f, 1f)
+            val r0 = (box.right / w).coerceIn(0f, 1f)
+            val flip = mirrorX
             val n = RectF(
-                (box.left / w).coerceIn(0f, 1f),
+                if (flip) 1f - r0 else l0,
                 (box.top / h).coerceIn(0f, 1f),
-                (box.right / w).coerceIn(0f, 1f),
+                if (flip) 1f - l0 else r0,
                 (box.bottom / h).coerceIn(0f, 1f)
             )
             val prev = smoothed
