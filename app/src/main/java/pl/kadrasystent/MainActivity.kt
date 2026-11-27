@@ -189,9 +189,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyStyle() {
-        btnStyle.text = "Styl: ${style.label}"
-        val paint = if (style == ColorStyle.NORMAL) null else Paint().apply {
-            colorFilter = ColorMatrixColorFilter(style.matrix())
+        val current = style
+        btnStyle.text = "Styl: ${current.label}"
+        val paint = if (current == ColorStyle.NORMAL) null else Paint().apply {
+            colorFilter = ColorMatrixColorFilter(current.matrix())
         }
         for (i in 0 until previewView.childCount) {
             (previewView.getChildAt(i) as? TextureView)?.setLayerPaint(paint)
