@@ -1,19 +1,18 @@
 # Kadr Asystent (Android)
 
-Aparat z podpowiedziami kadru (przesuń, przybliż, oddal), siatką trójpodziału
-i stylami kolorów. Funkcje: przełączanie kamer, okrągły spust, tryby ZDJĘCIE/WIDEO
-(przesunięcie palcem w lewo/prawo), flash, HDR (programowy), ustawienia
-i edytor kolorów zrobionego zdjęcia (miniatura w lewym dolnym rogu).
+Aparat z asystentem kadru (jak w aplikacji Framed): skan sceny (przycisk iskry), własny kadr rysowany palcem
+ze śledzeniem obiektu, podpowiedzi przesunięcia i zoomu, proporcje 3:4 / 4:5 / 1:1 / 9:16, poziomica,
+przyciski zoomu .5x/1x/2x/5x, flash, HDR (programowy), samowyzwalacz, korekta ekspozycji (EV),
+tryb wideo, style kolorów na żywo i edytor kolorów zrobionego zdjęcia.
 
 ## Budowanie bez Android Studio
-Wgraj projekt do repozytorium na GitHubie (razem z `.github`), w zakładce Actions
-poczekaj na "Build APK" i pobierz plik z sekcji Artifacts.
+Wgraj projekt do repozytorium na GitHubie (z `.github`), w zakładce Actions poczekaj na "Build APK"
+i pobierz plik z sekcji Artifacts.
 
 ## Pliki
-- MainActivity.kt – aparat (CameraX), zdjęcia, wideo, ustawienia, gesty
-- EditActivity.kt – edytor kolorów zdjęcia (zapisuje kopię)
-- FramingAnalyzer.kt – wykrywanie obiektu/twarzy (ML Kit) i podpowiedzi
-- OverlayView.kt – siatka, ramka obiektu, punkt docelowy
-- ColorStyle.kt – style kolorów
-- Hdr.kt – programowy efekt HDR
-- MediaSaver.kt – zapis zdjęć do galerii
+- MainActivity.kt – aparat (CameraX), UI, zdjęcia, wideo, asystent kadru
+- Framing.kt – logika oceny kadru i podpowiedzi
+- FramingAnalyzer.kt – wykrywanie obiektów/twarzy (ML Kit), tylko gdy asystent jest włączony
+- OverlayView.kt – siatka, maska proporcji, kadr, poziomica
+- EditActivity.kt – edytor kolorów (zapisuje kopię)
+- ColorStyle.kt, Hdr.kt, MediaSaver.kt

@@ -2,16 +2,18 @@ package pl.kadrasystent
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.ImageDecoder
 import android.graphics.Paint
 import android.net.Uri
 import android.os.Bundle
-import android.widget.Button
+import android.view.Gravity
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.SeekBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -24,13 +26,13 @@ class EditActivity : AppCompatActivity() {
     private lateinit var sbContrast: SeekBar
     private lateinit var sbSaturation: SeekBar
     private lateinit var sbWarmth: SeekBar
-    private lateinit var btnSave: Button
-    private lateinit var btnReset: Button
-    private lateinit var btnClose: Button
+    private lateinit var btnSave: TextView
+    private lateinit var btnReset: TextView
+    private lateinit var btnClose: TextView
 
     private var photoUri: Uri? = null
     private var chosenStyle = ColorStyle.NORMAL
-    private val styleButtons = mutableListOf<Button>()
+    private val styleChips = mutableListOf<TextView>()
 
     private val seekListener = object : SeekBar.OnSeekBarChangeListener {
         override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -40,6 +42,8 @@ class EditActivity : AppCompatActivity() {
         override fun onStartTrackingTouch(seekBar: SeekBar?) {}
         override fun onStopTrackingTouch(seekBar: SeekBar?) {}
     }
+
+    private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,17 +68,26 @@ class EditActivity : AppCompatActivity() {
         photoUri = u
 
         for (s in ColorStyle.values()) {
-            val b = Button(this)
-            b.text = s.label
-            b.setOnClickListener {
+            val chip = TextView(this)
+            chip.text = s.label
+            chip.textSize = 13f
+            chip.gravity = Gravity.CENTER
+            chip.setPadding(dp(14), dp(8), dp(14), dp(8))
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            lp.setMargins(dp(4), 0, dp(4), 0)
+            chip.layoutParams = lp
+            chip.setOnClickListener {
                 chosenStyle = s
-                refreshStyleButtons()
+                refreshStyleChips()
                 updatePreview()
             }
-            styleRow.addView(b)
-            styleButtons.add(b)
+            styleRow.addView(chip)
+            styleChips.add(chip)
         }
-        refreshStyleButtons()
+        refreshStyleChips()
 
         sbBrightness.setOnSeekBarChangeListener(seekListener)
         sbContrast.setOnSeekBarChangeListener(seekListener)
@@ -125,10 +138,12 @@ class EditActivity : AppCompatActivity() {
         image.setColorFilter(ColorMatrixColorFilter(currentMatrix()))
     }
 
-    private fun refreshStyleButtons() {
+    private fun refreshStyleChips() {
         val all = ColorStyle.values()
-        for (i in styleButtons.indices) {
-            styleButtons[i].alpha = if (all[i] == chosenStyle) 1f else 0.5f
+        for (i in styleChips.indices) {
+            val active = all[i] == chosenStyle
+            styleChips[i].setBackgroundResource(if (active) R.drawable.bg_chip_active else R.drawable.bg_chip)
+            styleChips[i].setTextColor(if (active) Color.rgb(255, 235, 59) else Color.WHITE)
         }
     }
 
@@ -138,7 +153,7 @@ class EditActivity : AppCompatActivity() {
         sbContrast.progress = 100
         sbSaturation.progress = 100
         sbWarmth.progress = 100
-        refreshStyleButtons()
+        refreshStyleChips()
         updatePreview()
     }
 
